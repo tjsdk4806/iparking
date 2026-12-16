@@ -3,3 +3,130 @@
 body {
   font-family: "Pretendard", sans-serif;
 }
+.header {
+  position: fixed;
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  z-index: 99;
+  &.active {
+    .btn-all {
+      span {
+        &:nth-child(1) {
+          top: 29px;
+          transform: rotate(45deg);
+        }
+        &:nth-child(2) {
+          transform: translateX(-30px);
+          opacity: 0;
+        }
+        &:nth-child(3) {
+          top: 29px;
+          transform: rotate(-45deg);
+        }
+      }
+    }
+    .gnb {
+      left: 0;
+    }
+  }
+  .logo {
+    position: relative;
+    z-index: 2;
+    a {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      padding: 15px;
+      img {
+        height: 30px;
+      }
+    }
+  }
+  .btn-all {
+    position: relative;
+    height: 60px;
+    width: 60px;
+    background-color: #000;
+    z-index: 2;
+    span {
+      transition: all 0.3s ease;
+      display: block;
+      position: absolute;
+      width: 24px;
+      height: 2px;
+      background-color: #fff;
+      left: 18px;
+      &:nth-child(1) {
+        top: 22px;
+      }
+      &:nth-child(2) {
+        top: 29px;
+      }
+      &:nth-child(3) {
+        top: 36px;
+      }
+    }
+  }
+  .gnb {
+    position: absolute;
+    left: 100%;
+    transition: all 0.3s ease;
+    background-color: #fff;
+    padding-top: 80px;
+    width: 100%;
+    .depth01 {
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      position: relative;
+      &::before {
+        content: "";
+        display: block;
+        position: absolute;
+        width: calc(100% - 30px);
+        height: 1px;
+        background-color: #ddd;
+        bottom: 0;
+        left: 15px;
+        opacity: 1;
+        transition: all 0.3s ease;
+      }
+      span {
+        transition: all 0.3s ease;
+      }
+      &.active {
+        &::before {
+          opacity: 0;
+        }
+        span {
+          transform: rotate(180deg);
+        }
+      }
+    }
+    .depth02 {
+      height: 0;
+      padding: 0;
+      //처음부터 보이면 안된다.
+      overflow: hidden;
+      background-color: #ddd;
+      border-radius: 10px;
+      padding: 0 20px;
+      margin: 0 20px;
+      transition: all 0.25s ease;
+      li:first-child {
+        padding-top: 20px;
+      }
+      li:last-child {
+        padding-bottom: 20px;
+      }
+      a {
+        display: block;
+        padding: 10px 0;
+      }
+    }
+  }
+}

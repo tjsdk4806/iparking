@@ -1,3 +1,122 @@
 body {
   font-family: "Pretendard", sans-serif;
 }
+
+.header {
+  position: fixed;
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  z-index: 99;
+}
+.header.active .btn-all span:nth-child(1) {
+  top: 29px;
+  transform: rotate(45deg);
+}
+.header.active .btn-all span:nth-child(2) {
+  transform: translateX(-30px);
+  opacity: 0;
+}
+.header.active .btn-all span:nth-child(3) {
+  top: 29px;
+  transform: rotate(-45deg);
+}
+.header.active .gnb {
+  left: 0;
+}
+.header .logo {
+  position: relative;
+  z-index: 2;
+}
+.header .logo a {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 15px;
+}
+.header .logo a img {
+  height: 30px;
+}
+.header .btn-all {
+  position: relative;
+  height: 60px;
+  width: 60px;
+  background-color: #000;
+  z-index: 2;
+}
+.header .btn-all span {
+  transition: all 0.3s ease;
+  display: block;
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  background-color: #fff;
+  left: 18px;
+}
+.header .btn-all span:nth-child(1) {
+  top: 22px;
+}
+.header .btn-all span:nth-child(2) {
+  top: 29px;
+}
+.header .btn-all span:nth-child(3) {
+  top: 36px;
+}
+.header .gnb {
+  position: absolute;
+  left: 100%;
+  transition: all 0.3s ease;
+  background-color: #fff;
+  padding-top: 80px;
+  width: 100%;
+}
+.header .gnb .depth01 {
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  position: relative;
+}
+.header .gnb .depth01::before {
+  content: "";
+  display: block;
+  position: absolute;
+  width: calc(100% - 30px);
+  height: 1px;
+  background-color: #ddd;
+  bottom: 0;
+  left: 15px;
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+.header .gnb .depth01 span {
+  transition: all 0.3s ease;
+}
+.header .gnb .depth01.active::before {
+  opacity: 0;
+}
+.header .gnb .depth01.active span {
+  transform: rotate(180deg);
+}
+.header .gnb .depth02 {
+  height: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #ddd;
+  border-radius: 10px;
+  padding: 0 20px;
+  margin: 0 20px;
+  transition: all 0.25s ease;
+}
+.header .gnb .depth02 li:first-child {
+  padding-top: 20px;
+}
+.header .gnb .depth02 li:last-child {
+  padding-bottom: 20px;
+}
+.header .gnb .depth02 a {
+  display: block;
+  padding: 10px 0;
+}
